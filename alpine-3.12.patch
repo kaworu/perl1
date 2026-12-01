@@ -262,8 +262,8 @@ index 0000000..b992f2e
 + *	output.  This symbol will have the value "-" if CPP needs a minus
 + *	to specify standard input, otherwise the value is "".
 + */
-+#define CPP "cc -E"
-+#define CPPMINUS "-"
++#define CPP "ucpp -lg"
++#define CPPMINUS ""
 +
 +/* BCOPY:
 + *	This symbol, if defined, indicates that the bcopy routine is available
@@ -419,8 +419,8 @@ index 0000000..39e9b77
 +bin='/bin'
 +cc='cc'
 +contains='grep'
-+cpp='cc -E'
-+cppminus='-'
++cpp='ucpp -lg'
++cppminus=''
 +d_bcopy='define'
 +d_charsprf='/*undef'
 +d_index='/*undef'

@@ -13,7 +13,7 @@ RUN make all perl.man CFLAGS="-static -no-pie -std=gnu17 -Wno-implicit-function-
 FROM alpine:3.24.4 AS runner
 LABEL org.opencontainers.image.source=https://github.com/kaworu/perl1
 
-RUN apk add mandoc
+RUN apk add mandoc ucpp
 COPY --from=builder /build/perl   /bin/perl
 COPY --from=builder /build/perldb /bin/perldb
 COPY --from=builder /build/perl.man /usr/share/man/man1/perl.1
