@@ -642,6 +642,22 @@ else
 	fi
     fi
 fi
+: PERL1: modern gcc implicitly includes stdc-predef.h, whose comments leak
+: into "perl -P" output since perl runs cpp with -C. Try -ffreestanding.
+case "$cpp" in
+*'('*) ;;
+*)
+    $cpp -C $cppminus <testcpp.c >testcpp.out 2>&1
+    if $contains '/\*' testcpp.out >/dev/null 2>&1 ; then
+	$cpp -ffreestanding -C $cppminus <testcpp.c >testcpp.out 2>&1
+	if $contains 'abc.xyz' testcpp.out >/dev/null 2>&1 &&
+	   ! $contains '/\*' testcpp.out >/dev/null 2>&1 ; then
+	    echo "Your C preprocessor includes headers implicitly, adding -ffreestanding."
+	    cpp="$cpp -ffreestanding"
+	fi
+    fi
+    ;;
+esac
 rm -f testcpp.c testcpp.out
 
 : see if bcopy exists
