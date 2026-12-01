@@ -1,8 +1,9 @@
 Vagrant.configure("2") do |config|
-  config.vm.box = "generic/alpine314"
+  config.vm.box = "generic/alpine319"
   config.vm.synced_folder ".", "/vagrant"
 
   config.vm.provision "shell", inline: <<-EOF
+    apk del man-db
     apk add build-base byacc mandoc
     mkdir -p /usr/src
     cd /usr/src

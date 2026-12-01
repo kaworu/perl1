@@ -115,13 +115,13 @@ Once inside the VM, you can freely enjoy the Perl Kit experience. The build
 directory is at /usr/src/perl1.
 
 ```console
-alpine314:~$ which perl
+alpine319:~$ which perl
 /bin/perl
-alpine314:~$ perl -v
+alpine319:~$ perl -v
 $Header: perly.c,v 1.0.1.3 88/01/28 10:28:31 root Exp $
 Patch level: 10
-alpine314:~$ sudo make -C /usr/src/perl1 test
-alpine314:~$ man perl
+alpine319:~$ sudo make -C /usr/src/perl1 test
+alpine319:~$ man perl
 ```
 
 Note that /bin/perl in the VM is statically linked. Consequently, if your are
@@ -129,10 +129,10 @@ running linux on x86-64 you can copy /bin/perl from the VM and it should run
 just fine from your host:
 
 ```console
-alpine314:~$ file /bin/perl
+alpine319:~$ file /bin/perl
 /bin/perl: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, with debug_info, not stripped
-alpine314:~$ sudo cp /bin/perl /vagrant/
-alpine314:~$ exit
+alpine319:~$ sudo cp /bin/perl /vagrant/
+alpine319:~$ exit
 $ ./perl -e 'print "Hello from the 21th century!\n";'
 Hello from the 21th century!
 ```
